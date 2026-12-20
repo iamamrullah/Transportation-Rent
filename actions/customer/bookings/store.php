@@ -11,11 +11,29 @@ date_default_timezone_set('Asia/Jakarta');
 $catalogUrl = '/views/customer/catalog.php';
 
 $vehicleId = filter_input(INPUT_POST, 'vehicle_id', FILTER_VALIDATE_INT);
-$customerName = trim($_POST['customer_name'] ?? '');
-$customerPhone = trim($_POST['customer_phone'] ?? '');
-$customerEmail = trim($_POST['customer_email'] ?? '');
-$startInput = trim($_POST['start_at'] ?? '');
-$endInput = trim($_POST['end_at'] ?? '');
+$rawInputs = [
+    $_POST['customer_name'] ?? '',
+    $_POST['customer_phone'] ?? '',
+    $_POST['customer_email'] ?? '',
+    $_POST['start_at'] ?? '',
+    $_POST['end_at'] ?? '',
+];
+
+foreach ($rawInputs as $value) {
+    if (!is_string($value)) {
+        set_flash('error', 'Format data pemesanan tidak valid.');
+        redirect($catalogUrl);
+    }
+}
+
+[
+    $customerName,
+    $customerPhone,
+    $customerEmail,
+    $startInput,
+    $endInput
+] = array_map('trim', $rawInputs);
+
 $agreement = $_POST['agreement'] ?? '';
 
 if (!$vehicleId || $vehicleId < 1) {

@@ -1,4 +1,3 @@
-
 <?php
 require_once __DIR__ . '/../../includes/init.php';
 
@@ -6,8 +5,15 @@ if (!is_post()) {
     redirect('/views/admin/login.php');
 }
 
-$email = strtolower(trim($_POST['email'] ?? ''));
+$rawEmail = $_POST['email'] ?? '';
 $password = $_POST['password'] ?? '';
+
+if (!is_string($rawEmail) || !is_string($password)) {
+    set_flash('error', 'Email atau password tidak valid.');
+    redirect('/views/admin/login.php');
+}
+
+$email = strtolower(trim($rawEmail));
 
 if (
     !is_string($email) ||
@@ -49,7 +55,6 @@ try {
         ]);
     }
 
-    // Regenerasi session ID sebelum menyimpan status login.
     session_regenerate_id(true);
 
     $_SESSION['admin'] = [

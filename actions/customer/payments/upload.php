@@ -8,7 +8,14 @@ if (!is_post()) {
     exit('Metode request tidak diizinkan.');
 }
 
-$bookingCode = strtoupper(trim($_POST['booking_code'] ?? ''));
+$rawBookingCode = $_POST['booking_code'] ?? '';
+
+if (!is_string($rawBookingCode)) {
+    set_flash('error', 'Format kode booking tidak valid.');
+    redirect('/views/customer/catalog.php');
+}
+
+$bookingCode = strtoupper(trim($rawBookingCode));
 
 if (!preg_match('/^[A-Z0-9]{8}$/', $bookingCode)) {
     http_response_code(400);
