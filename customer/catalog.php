@@ -88,6 +88,6 @@ $vehicles = $stmt->fetchAll();
 // Tampilkan melalui customer layout
 $page_title = 'Rental Mobil Terbaik - Carento';
 
-$content = __DIR__ . '/../views/customer/catalog-content.php';
+$content = __DIR__ . '/../views/layouts/customer/catalog-content.php';
 
 require __DIR__ . '/../views/layouts/customer.php';
