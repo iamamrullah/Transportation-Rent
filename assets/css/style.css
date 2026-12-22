@@ -1,0 +1,49 @@
+﻿:root {
+  --color-white: #ffffff;
+  --color-bg: #f4f4f2;
+  --color-surface: #ebebe8;
+  --color-dark: #191919;
+  --color-text: #292929;
+  --color-muted: #777773;
+  --color-border: #deded9;
+
+  --font-main: Arial, Helvetica, sans-serif;
+
+  --container: 1240px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--color-white);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+

@@ -30,6 +30,7 @@ $error = get_flash('error');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Katalog Kendaraan - Rental Mobil</title>
+    <link rel="stylesheet" href="/assets/css/customer.css">
 </head>
 
 <body>
