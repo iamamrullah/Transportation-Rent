@@ -26,7 +26,7 @@ if (!$payment || empty($payment['proof_path'])) {
 
 $filename = basename($payment['proof_path']);
 
-$uploadDirectory = 'C:/Coding/laragon/private_uploads/rental-mobil/payments';
+$uploadDirectory = payment_proof_dir();
 $filePath = $uploadDirectory . DIRECTORY_SEPARATOR . $filename;
 
 if (!is_file($filePath)) {

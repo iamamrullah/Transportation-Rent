@@ -14,36 +14,88 @@ $error = get_flash('error');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Admin - Rental Mobil</title>
+    <title>Admin Login - RENTCAR</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/admin-login.css">
 </head>
 
-<body>
+<body class="admin-login-page">
 
-    <main>
-        <h1>Login Admin</h1>
-        <p>Silakan masuk untuk mengelola rental mobil.</p>
+    <main class="admin-login-wrapper">
 
-        <?php if ($error): ?>
-            <p style="color: red;">
-                <?= e($error) ?>
-            </p>
-        <?php endif; ?>
+        <section class="admin-login-brand">
+            <a href="/customer/catalog.php" class="admin-login-logo">
+                RENT<span>CAR.</span>
+            </a>
 
-        <form action="/actions/admin/login.php" method="POST">
-            <?= csrf_field() ?>
+            <div class="admin-login-brand-content">
+                <p class="admin-login-eyebrow">ADMINISTRATION / 01</p>
 
-            <div>
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" maxlength="150" required>
+                <h1>Manage<br>With<br>Confidence.</h1>
+
+                <p>
+                    Kelola operasional rental kendaraan dalam
+                    satu sistem yang terintegrasi.
+                </p>
             </div>
 
-            <div>
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" required>
+            <div class="admin-login-brand-footer">
+                <span>RENTCAR MANAGEMENT SYSTEM</span>
+                <span>EST. 2026</span>
+            </div>
+        </section>
+
+        <section class="admin-login-content">
+
+            <div class="admin-login-form-wrapper">
+
+                <div class="admin-login-heading">
+                    <p class="section-label">ADMIN PORTAL</p>
+                    <h2>Welcome Back.</h2>
+                    <p>Silakan masuk menggunakan akun administrator Anda.</p>
+                </div>
+
+                <?php if ($error): ?>
+                    <div class="admin-login-alert" role="alert">
+                        <?= e($error) ?>
+                    </div>
+                <?php endif; ?>
+
+                <form action="/actions/admin/login.php" method="POST" class="admin-login-form">
+                    <?= csrf_field() ?>
+
+                    <div class="admin-login-field">
+                        <label for="email">EMAIL ADDRESS</label>
+                        <input type="email" id="email" name="email" maxlength="150" placeholder="admin@example.com"
+                            autocomplete="username" required>
+                    </div>
+
+                    <div class="admin-login-field">
+                        <label for="password">PASSWORD</label>
+                        <input type="password" id="password" name="password" placeholder="Masukkan password"
+                            autocomplete="current-password" required>
+                    </div>
+
+                    <button type="submit" class="admin-login-submit">
+                        SIGN IN
+                        <span></span>
+                    </button>
+                </form>
+
+                <div class="admin-login-bottom">
+                    <a href="/customer/catalog.php">
+                        Kembali ke halaman utama
+                    </a>
+                </div>
+
             </div>
 
-            <button type="submit">Masuk</button>
-        </form>
+            <footer class="admin-login-copyright">
+                © <?= date('Y') ?> RENTCAR. ALL RIGHTS RESERVED.
+            </footer>
+
+        </section>
+
     </main>
 
 </body>

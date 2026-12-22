@@ -28,11 +28,18 @@ $vehicles = $stmt->fetchAll();
 $success = get_flash('success');
 $error = get_flash('error');
 
+$admin = $_SESSION['admin'];
+
 $statusLabels = [
     'available' => 'Tersedia',
     'maintenance' => 'Dalam Perawatan',
     'inactive' => 'Tidak Aktif',
 ];
+
+function formatRupiah($amount)
+{
+    return 'Rp ' . number_format((float) $amount, 0, ',', '.');
+}
 ?>
 
 <!DOCTYPE html>
@@ -42,121 +49,214 @@ $statusLabels = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manajemen Kendaraan - Rental Mobil</title>
+
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/admin.css">
+    <link rel="stylesheet" href="/assets/css/admin-vehicles.css">
 </head>
 
-<body>
+<body class="admin-dashboard-page">
 
-    <main>
-        <h1>Manajemen Kendaraan</h1>
+    <aside class="admin-sidebar">
+        <div class="admin-brand">
+            <a href="/views/admin/dashboard.php">RENTCAR<span>.</span></a>
+            <p>MANAGEMENT SYSTEM</p>
+        </div>
 
-        <p>
-            Selamat datang,
-            <?= e($_SESSION['admin']['name']) ?>
-        </p>
+        <div class="admin-sidebar-label">MENU UTAMA</div>
 
-        <a href="/views/admin/vehicles/create.php">
-            Tambah Kendaraan
-        </a>
+        <nav class="admin-nav">
+    <a href="/views/admin/dashboard.php" >Dashboard</a>
+    <a href="/views/admin/vehicles/index.php" class="active">Kendaraan</a>
+    <a href="/views/admin/categories/index.php" >Kategori</a>
+    <a href="/views/admin/bookings/index.php" >Booking</a>
+    <a href="/views/admin/payments/index.php" >Pembayaran</a>
+</nav>
 
-        <a href="/views/admin/dashboard.php">
-            Kembali ke Dashboard
-        </a>
+        <div class="admin-sidebar-bottom">
+            <div class="admin-profile">
+                <div class="admin-avatar">
+                    <?= e(strtoupper(substr($admin['name'], 0, 1))) ?>
+                </div>
 
-        <?php if ($success): ?>
-            <p style="color: green;"><?= e($success) ?></p>
-        <?php endif; ?>
+                <div>
+                    <strong><?= e($admin['name']) ?></strong>
+                    <span>Administrator</span>
+                </div>
+            </div>
 
-        <?php if ($error): ?>
-            <p style="color: red;"><?= e($error) ?></p>
-        <?php endif; ?>
+            <form action="/actions/admin/logout.php" method="POST">
+                <?= csrf_field() ?>
+                <button type="submit" class="admin-logout">Keluar</button>
+            </form>
+        </div>
+    </aside>
 
-        <?php if (empty($vehicles)): ?>
+    <main class="admin-main">
 
-            <p>Belum ada kendaraan yang terdaftar.</p>
+        <header class="admin-topbar">
+            <div>
+                <div class="admin-breadcrumb">Manajemen / Kendaraan</div>
+                <h1>Manajemen Kendaraan</h1>
+            </div>
 
-        <?php else: ?>
+            <div class="admin-topbar-date">
+                ADMIN PANEL
+            </div>
+        </header>
 
-            <table border="1" cellpadding="10" cellspacing="0">
-                <thead>
-                    <tr>
-                        <th>No.</th>
-                        <th>Foto</th>
-                        <th>Nama Kendaraan</th>
-                        <th>Deskripsi</th>
-                        <th>Kategori</th>
-                        <th>Harga/Hari</th>
-                        <th>Kapasitas</th>
-                        <th>Status</th>
-                        <th>Jumlah Booking</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
+        <section class="vehicles-page">
 
-                <tbody>
-                    <?php foreach ($vehicles as $index => $vehicle): ?>
-                        <tr>
-                            <td><?= $index + 1 ?></td>
+            <div class="vehicles-heading">
+                <div>
+                    <p class="admin-eyebrow">INVENTARIS</p>
+                    <h2>Daftar Kendaraan</h2>
+                    <p>Kelola seluruh kendaraan yang tersedia dalam sistem rental.</p>
+                </div>
 
-                            <td>
-                                <?php if ($vehicle['photo']): ?>
-                                    <img src="/uploads/<?= e($vehicle['photo']) ?>" alt="<?= e($vehicle['name']) ?>" width="100">
-                                <?php else: ?>
-                                    Belum ada foto
-                                <?php endif; ?>
-                            </td>
+                <a href="/views/admin/vehicles/create.php" class="vehicles-add-button">
+                    Tambah Kendaraan
+                </a>
+            </div>
 
-                            <td><?= e($vehicle['name']) ?></td>
+            <?php if ($success): ?>
+                <div class="vehicles-alert vehicles-alert-success">
+                    <?= e($success) ?>
+                </div>
+            <?php endif; ?>
 
-                            <td style="max-width: 250px;">
-                                <?= $vehicle['description']
-                                    ? nl2br(e($vehicle['description']))
-                                    : '<em>Belum ada deskripsi</em>' ?>
-                            </td>
+            <?php if ($error): ?>
+                <div class="vehicles-alert vehicles-alert-error">
+                    <?= e($error) ?>
+                </div>
+            <?php endif; ?>
 
-                            <td><?= e($vehicle['category_name']) ?></td>
+            <div class="vehicles-summary">
+                <div>
+                    <span>TOTAL KENDARAAN</span>
+                    <strong><?= count($vehicles) ?></strong>
+                </div>
 
-                            <td>
-                                Rp <?= number_format(
-                                    (float) $vehicle['price_per_day'],
-                                    0,
-                                    ',',
-                                    '.'
-                                ) ?>
-                            </td>
+                <div>
+                    <span>TERSEDIA</span>
+                    <strong>
+                        <?= count(array_filter($vehicles, fn($v) => $v['status'] === 'available')) ?>
+                    </strong>
+                </div>
 
-                            <td><?= (int) $vehicle['capacity'] ?> orang</td>
+                <div>
+                    <span>DALAM PERAWATAN</span>
+                    <strong>
+                        <?= count(array_filter($vehicles, fn($v) => $v['status'] === 'maintenance')) ?>
+                    </strong>
+                </div>
+            </div>
 
-                            <td>
-                                <?= e(
-                                    $statusLabels[$vehicle['status']]
-                                    ?? $vehicle['status']
-                                ) ?>
-                            </td>
+            <div class="vehicles-table-card">
 
-                            <td><?= (int) $vehicle['booking_count'] ?></td>
+                <div class="vehicles-table-heading">
+                    <div>
+                        <h3>Seluruh Kendaraan</h3>
+                        <p><?= count($vehicles) ?> kendaraan terdaftar</p>
+                    </div>
+                </div>
 
-                            <td>
-                                <a href="/views/admin/vehicles/edit.php?id=<?= (int) $vehicle['id'] ?>">
-                                    Edit
-                                </a>
+                <?php if (empty($vehicles)): ?>
 
-                                <form action="/actions/admin/vehicles/delete.php" method="POST" style="display: inline;"
-                                    onsubmit="return confirm('Yakin ingin menghapus kendaraan ini?')">
-                                    <?= csrf_field() ?>
+                    <div class="vehicles-empty">
+                        <h3>Belum Ada Kendaraan</h3>
+                        <p>Tambahkan kendaraan pertama untuk mulai mengelola inventaris.</p>
+                    </div>
 
-                                    <input type="hidden" name="id" value="<?= (int) $vehicle['id'] ?>">
+                <?php else: ?>
 
-                                    <button type="submit">Hapus</button>
-                                </form>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+                    <div class="vehicles-table-wrapper">
+                        <table class="vehicles-table">
+                            <thead>
+                                <tr>
+                                    <th>KENDARAAN</th>
+                                    <th>KATEGORI</th>
+                                    <th>HARGA / HARI</th>
+                                    <th>KAPASITAS</th>
+                                    <th>BOOKING</th>
+                                    <th>STATUS</th>
+                                    <th>AKSI</th>
+                                </tr>
+                            </thead>
 
-        <?php endif; ?>
+                            <tbody>
+                                <?php foreach ($vehicles as $vehicle): ?>
+                                    <tr>
+                                        <td>
+                                            <div class="vehicle-identity">
+                                                <?php if ($vehicle['photo']): ?>
+                                                    <img src="/uploads/<?= e($vehicle['photo']) ?>"
+                                                        alt="<?= e($vehicle['name']) ?>">
+                                                <?php else: ?>
+                                                    <div class="vehicle-no-photo">NO IMAGE</div>
+                                                <?php endif; ?>
+
+                                                <div>
+                                                    <strong><?= e($vehicle['name']) ?></strong>
+                                                    <span>
+                                                        <?= $vehicle['description']
+                                                            ? e(mb_strimwidth($vehicle['description'], 0, 55, '...'))
+                                                            : 'Belum ada deskripsi' ?>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </td>
+
+                                        <td><?= e($vehicle['category_name']) ?></td>
+
+                                        <td class="vehicle-price">
+                                            <?= formatRupiah($vehicle['price_per_day']) ?>
+                                        </td>
+
+                                        <td><?= (int) $vehicle['capacity'] ?> orang</td>
+
+                                        <td><?= (int) $vehicle['booking_count'] ?> kali</td>
+
+                                        <td>
+                                            <span class="vehicle-status vehicle-status-<?= e($vehicle['status']) ?>">
+                                                <?= e($statusLabels[$vehicle['status']] ?? $vehicle['status']) ?>
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <div class="vehicle-actions">
+                                                <a href="/views/admin/vehicles/edit.php?id=<?= (int) $vehicle['id'] ?>"
+                                                    class="vehicle-edit-button">
+                                                    Edit
+                                                </a>
+
+                                                <form action="/actions/admin/vehicles/delete.php" method="POST"
+                                                    onsubmit="return confirm('Yakin ingin menghapus kendaraan ini?')">
+                                                    <?= csrf_field() ?>
+
+                                                    <input type="hidden" name="id" value="<?= (int) $vehicle['id'] ?>">
+
+                                                    <button type="submit" class="vehicle-delete-button">
+                                                        Hapus
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+
+                <?php endif; ?>
+
+            </div>
+
+        </section>
+
     </main>
 
 </body>
 
 </html>
+

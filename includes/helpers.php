@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 function e($value): string
 {
@@ -28,4 +28,15 @@ function get_flash(string $key): ?string
     unset($_SESSION['flash'][$key]);
 
     return $message;
+}
+
+function payment_proof_dir(): string
+{
+    $custom = getenv('CARENTO_PROOF_DIR');
+
+    if (is_string($custom) && $custom !== '') {
+        return rtrim($custom, '/\\');
+    }
+
+    return dirname(__DIR__, 3) . '/private_uploads/rental-mobil/payments';
 }

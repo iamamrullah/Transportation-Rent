@@ -1,0 +1,178 @@
+.admin-welcome {
+    padding: 42px 0 30px;
+}
+
+.admin-welcome h2 {
+    margin: 12px 0 8px;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.admin-welcome p {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+}
+
+
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.admin-stat-card,
+.admin-panel {
+    background: #fff;
+    border: 1px solid #deded9;
+}
+
+.admin-stat-card {
+    padding: 24px;
+}
+
+.admin-stat-card span {
+    display: block;
+    color: #777;
+    font-size: 12px;
+}
+
+.admin-stat-card strong {
+    display: block;
+    margin: 17px 0 9px;
+    font-size: 34px;
+    font-weight: 500;
+}
+
+.admin-stat-card small {
+    color: #888;
+    font-size: 11px;
+}
+
+
+.admin-status-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.admin-panel {
+    padding: 25px;
+}
+
+.admin-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.admin-panel-heading h3 {
+    margin: 8px 0 0;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.admin-panel-heading a {
+    color: #555;
+    text-decoration: none;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.admin-panel-heading a:hover {
+    color: #000;
+}
+
+.admin-status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-top: 1px solid #eee;
+    font-size: 12px;
+}
+
+.admin-status-row strong {
+    font-size: 15px;
+}
+
+
+.admin-recent-panel {
+    margin-bottom: 35px;
+}
+
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.admin-table th {
+    padding: 15px 12px;
+    background: #f7f7f5;
+    color: #777;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.admin-table td {
+    padding: 17px 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 11px;
+}
+
+.admin-table td strong {
+    font-weight: 600;
+}
+
+.admin-status-badge {
+    display: inline-block;
+    padding: 6px 9px;
+    background: #eee;
+    color: #444;
+    font-size: 10px;
+}
+
+.admin-empty {
+    text-align: center;
+    color: #888;
+    padding: 30px !important;
+}
+
+
+.admin-footer {
+    padding: 20px 0;
+    border-top: 1px solid #deded9;
+    color: #999;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+@media (max-width: 1100px) {
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .admin-stats-grid,
+    .admin-status-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-welcome h2 {
+        font-size: 21px;
+    }
+}

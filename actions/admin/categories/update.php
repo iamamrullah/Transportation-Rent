@@ -11,8 +11,16 @@ $id = filter_var(
     FILTER_VALIDATE_INT
 );
 
-$name = trim($_POST['name'] ?? '');
-$description = trim($_POST['description'] ?? '');
+$rawName = $_POST['name'] ?? '';
+$rawDescription = $_POST['description'] ?? '';
+
+if (!is_string($rawName) || !is_string($rawDescription)) {
+    set_flash('error', 'Format data kategori tidak valid.');
+    redirect('/views/admin/categories/index.php');
+}
+
+$name = trim($rawName);
+$description = trim($rawDescription);
 
 if (!$id || $id < 1) {
     set_flash('error', 'ID kategori tidak valid.');

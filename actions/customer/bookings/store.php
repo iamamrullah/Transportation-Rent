@@ -8,14 +8,32 @@ if (!is_post()) {
 
 date_default_timezone_set('Asia/Jakarta');
 
-$catalogUrl = '/views/customer/catalog.php';
+$catalogUrl = '/customer/catalog.php';
 
 $vehicleId = filter_input(INPUT_POST, 'vehicle_id', FILTER_VALIDATE_INT);
-$customerName = trim($_POST['customer_name'] ?? '');
-$customerPhone = trim($_POST['customer_phone'] ?? '');
-$customerEmail = trim($_POST['customer_email'] ?? '');
-$startInput = trim($_POST['start_at'] ?? '');
-$endInput = trim($_POST['end_at'] ?? '');
+$rawInputs = [
+    $_POST['customer_name'] ?? '',
+    $_POST['customer_phone'] ?? '',
+    $_POST['customer_email'] ?? '',
+    $_POST['start_at'] ?? '',
+    $_POST['end_at'] ?? '',
+];
+
+foreach ($rawInputs as $value) {
+    if (!is_string($value)) {
+        set_flash('error', 'Format data pemesanan tidak valid.');
+        redirect($catalogUrl);
+    }
+}
+
+[
+    $customerName,
+    $customerPhone,
+    $customerEmail,
+    $startInput,
+    $endInput
+] = array_map('trim', $rawInputs);
+
 $agreement = $_POST['agreement'] ?? '';
 
 if (!$vehicleId || $vehicleId < 1) {
@@ -23,7 +41,7 @@ if (!$vehicleId || $vehicleId < 1) {
     redirect($catalogUrl);
 }
 
-$bookingUrl = '/views/customer/booking.php?vehicle_id=' . $vehicleId;
+$bookingUrl = '/customer/booking.php?vehicle_id=' . $vehicleId;
 
 if ($customerName === '' || mb_strlen($customerName) > 120) {
     set_flash('error', 'Nama wajib diisi dan maksimal 120 karakter.');
@@ -138,7 +156,14 @@ try {
                 status = 'confirmed'
                 OR (
                     status = 'pending_payment'
-                    AND payment_deadline > :now
+                    AND (
+                        payment_deadline > :now
+                        OR EXISTS (
+                            SELECT 1 FROM payments p
+                            WHERE p.booking_id = bookings.id
+                              AND p.verification_status = 'pending'
+                        )
+                    )
                 )
            )
            AND start_at < DATE_ADD(:end_at, INTERVAL 90 MINUTE)
@@ -235,10 +260,11 @@ try {
 
     set_flash(
         'success',
-        'Booking berhasil dibuat. Kode booking: ' . $bookingCode
+        'Booking berhasil dibuat. Kode booking: ' . $bookingCode .
+        '. Simpan kode ini untuk cek status booking.'
     );
 
-    redirect($catalogUrl);
+    redirect('/customer/payment.php?code=' . urlencode($bookingCode));
 
 } catch (Throwable $e) {
     if ($pdo->inTransaction()) {
