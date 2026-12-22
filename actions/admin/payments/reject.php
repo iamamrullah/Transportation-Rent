@@ -8,7 +8,14 @@ if (!is_post()) {
 }
 
 $id = filter_input(INPUT_POST, 'payment_id', FILTER_VALIDATE_INT);
-$reason = trim($_POST['rejection_reason'] ?? '');
+$rawReason = $_POST['rejection_reason'] ?? '';
+
+if (!is_string($rawReason)) {
+    set_flash('error', 'Format alasan penolakan tidak valid.');
+    redirect('/views/admin/payments/index.php');
+}
+
+$reason = trim($rawReason);
 
 if (!$id || $id < 1) {
     http_response_code(400);

@@ -9,11 +9,25 @@ if (!is_post()) {
 
 $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
 $categoryId = filter_input(INPUT_POST, 'category_id', FILTER_VALIDATE_INT);
-$name = trim($_POST['name'] ?? '');
-$description = trim($_POST['description'] ?? '');
-$pricePerDay = trim($_POST['price_per_day'] ?? '');
-$capacity = filter_input(INPUT_POST, 'capacity', FILTER_VALIDATE_INT);
+$rawName = $_POST['name'] ?? '';
+$rawDescription = $_POST['description'] ?? '';
+$rawPricePerDay = $_POST['price_per_day'] ?? '';
 $status = $_POST['status'] ?? '';
+
+if (
+    !is_string($rawName) ||
+    !is_string($rawDescription) ||
+    !is_string($rawPricePerDay) ||
+    !is_string($status)
+) {
+    set_flash('error', 'Format data kendaraan tidak valid.');
+    redirect('/views/admin/vehicles/index.php');
+}
+
+$name = trim($rawName);
+$description = trim($rawDescription);
+$pricePerDay = trim($rawPricePerDay);
+$capacity = filter_input(INPUT_POST, 'capacity', FILTER_VALIDATE_INT);
 
 $redirectUrl = '/views/admin/vehicles/index.php';
 
