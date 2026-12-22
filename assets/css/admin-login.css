@@ -1,4 +1,4 @@
-﻿.admin-login-page {
+.admin-login-page {
   min-height: 100vh;
   background: var(--color-bg);
 }
@@ -205,7 +205,6 @@
   letter-spacing: 1px;
 }
 
-/* Responsive */
 
 @media (max-width: 800px) {
   .admin-login-wrapper {

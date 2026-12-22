@@ -9,19 +9,22 @@
             <p>Lengkapi informasi berikut untuk memesan kendaraan pilihanmu.</p>
         </div>
 
+        <?php if (!empty($error)): ?>
+            <div class="flash flash-error" role="alert"><?= e($error) ?></div>
+        <?php endif; ?>
+
         <div class="booking-layout">
 
-            <!-- VEHICLE SUMMARY -->
             <aside class="booking-summary">
 
                 <div class="booking-car-image">
                     <?php if (!empty($vehicle['photo'])): ?>
                         <img
-                            src="/Transportation-Rent/uploads/<?= rawurlencode($vehicle['photo']) ?>"
+                            src="/uploads/<?= rawurlencode($vehicle['photo']) ?>"
                             alt="<?= e($vehicle['name']) ?>"
                         >
                     <?php else: ?>
-                        <div class="booking-car-placeholder">🚘</div>
+                        <div class="booking-car-placeholder"></div>
                     <?php endif; ?>
                 </div>
 
@@ -38,7 +41,7 @@
                     </p>
 
                     <div class="booking-summary-info">
-                        <span>👥 <?= (int) $vehicle['capacity'] ?> Penumpang</span>
+                        <span> <?= (int) $vehicle['capacity'] ?> Penumpang</span>
                         <span>✓ Kendaraan tersedia</span>
                     </div>
 
@@ -55,52 +58,37 @@
             </aside>
 
 
-            <!-- BOOKING FORM -->
             <div class="booking-form-card">
 
-                <form id="bookingForm" method="POST">
+                <form id="bookingForm" action="/actions/customer/bookings/store.php" method="POST">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="vehicle_id" value="<?= (int) $vehicle['id'] ?>">
 
                     <div class="booking-form-section">
                         <span class="booking-step">01</span>
                         <div>
                             <h2>Periode Penyewaan</h2>
-                            <p>Tentukan tanggal mulai dan selesai sewa.</p>
+                            <p>Minimal 24 jam dan kelipatan 24 jam.</p>
                         </div>
                     </div>
 
                     <div class="booking-form-grid">
-
                         <div class="booking-field">
-                            <label for="start_date">Tanggal Mulai</label>
-                            <input
-                                type="date"
-                                id="start_date"
-                                name="start_date"
-                                required
-                            >
+                            <label for="start_at">Mulai Sewa</label>
+                            <input type="datetime-local" id="start_at" name="start_at"  required>
                         </div>
-
                         <div class="booking-field">
-                            <label for="end_date">Tanggal Selesai</label>
-                            <input
-                                type="date"
-                                id="end_date"
-                                name="end_date"
-                                required
-                            >
+                            <label for="end_at">Selesai Sewa</label>
+                            <input type="datetime-local" id="end_at" name="end_at"  required>
                         </div>
-
                     </div>
-
 
                     <div class="booking-duration">
                         <span>Durasi Penyewaan</span>
                         <strong id="durationText">Belum dipilih</strong>
                     </div>
 
-
                     <div class="booking-divider"></div>
-
 
                     <div class="booking-form-section">
                         <span class="booking-step">02</span>
@@ -111,46 +99,26 @@
                     </div>
 
                     <div class="booking-form-grid">
-
                         <div class="booking-field full-width">
                             <label for="customer_name">Nama Lengkap</label>
-                            <input
-                                type="text"
-                                id="customer_name"
-                                name="customer_name"
-                                placeholder="Masukkan nama lengkap"
-                                required
-                            >
+                            <input type="text" id="customer_name" name="customer_name" maxlength="120" placeholder="Masukkan nama lengkap" required>
                         </div>
-
                         <div class="booking-field">
                             <label for="customer_phone">Nomor WhatsApp</label>
-                            <input
-                                type="tel"
-                                id="customer_phone"
-                                name="customer_phone"
-                                placeholder="08xxxxxxxxxx"
-                                required
-                            >
+                            <input type="tel" id="customer_phone" name="customer_phone" maxlength="30" placeholder="08xxxxxxxxxx" required>
                         </div>
-
                         <div class="booking-field">
-                            <label for="customer_nik">NIK</label>
-                            <input
-                                type="text"
-                                id="customer_nik"
-                                name="customer_nik"
-                                placeholder="16 digit NIK"
-                                maxlength="16"
-                                required
-                            >
+                            <label for="customer_email">Email</label>
+                            <input type="email" id="customer_email" name="customer_email" maxlength="150" placeholder="nama@email.com" required>
                         </div>
-
                     </div>
-
 
                     <div class="booking-divider"></div>
 
+                    <label class="booking-agreement">
+                        <input type="checkbox" name="agreement" value="1" required>
+                        <span>Saya menyetujui ketentuan pemesanan dan memahami bahwa sistem tidak menyediakan pembatalan atau pengembalian dana secara otomatis.</span>
+                    </label>
 
                     <div class="booking-total">
                         <div>
@@ -161,10 +129,9 @@
                         <strong id="totalPrice">Rp 0</strong>
                     </div>
 
-
                     <button type="submit" class="booking-submit">
                         Lanjutkan Booking
-                        <span>→</span>
+                        <span></span>
                     </button>
 
                     <p class="booking-disclaimer">
@@ -184,77 +151,59 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-
-    const startDate = document.getElementById('start_date');
-    const endDate = document.getElementById('end_date');
-
+    const startAt = document.getElementById('start_at');
+    const endAt = document.getElementById('end_at');
     const durationText = document.getElementById('durationText');
     const totalPrice = document.getElementById('totalPrice');
     const priceInfo = document.getElementById('priceInfo');
-
     const pricePerDay = <?= (float) $vehicle['price_per_day'] ?>;
 
-    const today = new Date();
-    const localToday = new Date(
-        today.getTime() - today.getTimezoneOffset() * 60000
-    ).toISOString().split('T')[0];
+    function toInputValue(date) {
+        return new Date(date.getTime() - date.getTimezoneOffset() * 60000)
+            .toISOString().slice(0, 16);
+    }
 
-    startDate.min = localToday;
-    endDate.min = localToday;
+    startAt.min = toInputValue(new Date());
 
-    function calculateBooking() {
+    function calculate() {
+        endAt.setCustomValidity('');
+        totalPrice.textContent = 'Rp 0';
 
-        if (!startDate.value || !endDate.value) {
+        if (!startAt.value || !endAt.value) {
             durationText.textContent = 'Belum dipilih';
-            totalPrice.textContent = 'Rp 0';
             priceInfo.textContent = 'Pilih periode penyewaan';
             return;
         }
 
-        const start = new Date(startDate.value + 'T00:00:00');
-        const end = new Date(endDate.value + 'T00:00:00');
+        const days = (new Date(endAt.value) - new Date(startAt.value)) / 86400000;
 
-        const difference = end - start;
-        const days = difference / (1000 * 60 * 60 * 24);
-
-        if (days < 1) {
-            durationText.textContent = 'Minimal 1 hari';
-            totalPrice.textContent = 'Rp 0';
-            priceInfo.textContent = 'Tanggal selesai harus setelah tanggal mulai';
+        if (days < 1 || !Number.isInteger(days)) {
+            const message = 'Durasi minimal 24 jam dan harus kelipatan 24 jam.';
+            endAt.setCustomValidity(message);
+            durationText.textContent = 'Tidak valid';
+            priceInfo.textContent = message;
             return;
         }
 
         durationText.textContent = days + ' hari';
-
-        const total = days * pricePerDay;
-
-        totalPrice.textContent = 'Rp ' + total.toLocaleString('id-ID');
-        priceInfo.textContent =
-            days + ' hari × Rp ' + pricePerDay.toLocaleString('id-ID');
+        totalPrice.textContent = 'Rp ' + (days * pricePerDay).toLocaleString('id-ID');
+        priceInfo.textContent = days + ' hari × Rp ' + pricePerDay.toLocaleString('id-ID');
     }
 
-    startDate.addEventListener('change', function () {
-        endDate.min = startDate.value;
+    startAt.addEventListener('change', function () {
+        if (startAt.value) {
+            const nextDay = new Date(startAt.value);
+            nextDay.setDate(nextDay.getDate() + 1);
+            endAt.min = toInputValue(nextDay);
 
-        if (endDate.value && endDate.value <= startDate.value) {
-            endDate.value = '';
+            if (!endAt.value || endAt.value < endAt.min) {
+                endAt.value = endAt.min;
+            }
         }
 
-        calculateBooking();
+        calculate();
     });
 
-    endDate.addEventListener('change', calculateBooking);
-
-    document.getElementById('bookingForm').addEventListener('submit', function (event) {
-        event.preventDefault();
-
-        if (!startDate.value || !endDate.value || endDate.value <= startDate.value) {
-            alert('Silakan pilih periode penyewaan minimal 1 hari.');
-            return;
-        }
-
-        alert('Tampilan form booking sudah siap. Proses penyimpanan booking belum diaktifkan.');
-    });
-
+    endAt.addEventListener('change', calculate);
 });
 </script>

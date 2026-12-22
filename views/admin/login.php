@@ -24,7 +24,7 @@ $error = get_flash('error');
     <main class="admin-login-wrapper">
 
         <section class="admin-login-brand">
-            <a href="/views/customer/catalog.php" class="admin-login-logo">
+            <a href="/customer/catalog.php" class="admin-login-logo">
                 RENT<span>CAR.</span>
             </a>
 
@@ -78,13 +78,13 @@ $error = get_flash('error');
 
                     <button type="submit" class="admin-login-submit">
                         SIGN IN
-                        <span>→</span>
+                        <span></span>
                     </button>
                 </form>
 
                 <div class="admin-login-bottom">
-                    <a href="/views/customer/catalog.php">
-                        ← Kembali ke halaman utama
+                    <a href="/customer/catalog.php">
+                        Kembali ke halaman utama
                     </a>
                 </div>
 

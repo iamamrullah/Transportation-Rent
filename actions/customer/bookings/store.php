@@ -8,7 +8,7 @@ if (!is_post()) {
 
 date_default_timezone_set('Asia/Jakarta');
 
-$catalogUrl = '/views/customer/catalog.php';
+$catalogUrl = '/customer/catalog.php';
 
 $vehicleId = filter_input(INPUT_POST, 'vehicle_id', FILTER_VALIDATE_INT);
 $rawInputs = [
@@ -41,7 +41,7 @@ if (!$vehicleId || $vehicleId < 1) {
     redirect($catalogUrl);
 }
 
-$bookingUrl = '/views/customer/booking.php?vehicle_id=' . $vehicleId;
+$bookingUrl = '/customer/booking.php?vehicle_id=' . $vehicleId;
 
 if ($customerName === '' || mb_strlen($customerName) > 120) {
     set_flash('error', 'Nama wajib diisi dan maksimal 120 karakter.');
@@ -156,7 +156,14 @@ try {
                 status = 'confirmed'
                 OR (
                     status = 'pending_payment'
-                    AND payment_deadline > :now
+                    AND (
+                        payment_deadline > :now
+                        OR EXISTS (
+                            SELECT 1 FROM payments p
+                            WHERE p.booking_id = bookings.id
+                              AND p.verification_status = 'pending'
+                        )
+                    )
                 )
            )
            AND start_at < DATE_ADD(:end_at, INTERVAL 90 MINUTE)
@@ -253,10 +260,11 @@ try {
 
     set_flash(
         'success',
-        'Booking berhasil dibuat. Kode booking: ' . $bookingCode
+        'Booking berhasil dibuat. Kode booking: ' . $bookingCode .
+        '. Simpan kode ini untuk cek status booking.'
     );
 
-    redirect($catalogUrl);
+    redirect('/customer/payment.php?code=' . urlencode($bookingCode));
 
 } catch (Throwable $e) {
     if ($pdo->inTransaction()) {

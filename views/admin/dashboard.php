@@ -57,7 +57,7 @@ $vehicleStats = $pdo->query("
             <form action="/actions/admin/logout.php" method="POST">
                 <?= csrf_field() ?>
                 <button type="submit" class="admin-logout">
-                    Logout â†’
+                    Logout
                 </button>
             </form>
         </div>
@@ -101,7 +101,7 @@ $vehicleStats = $pdo->query("
         </section>
 
         <footer class="admin-footer">
-            RENTCAR ADMINISTRATION PANEL Â© <?= date('Y') ?>
+            RENTCAR ADMINISTRATION PANEL © <?= date('Y') ?>
         </footer>
 
     </main>

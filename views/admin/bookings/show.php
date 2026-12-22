@@ -127,7 +127,7 @@ function detailPaymentStatus($status)
 
             <form action="/actions/admin/logout.php" method="POST">
                 <?= csrf_field() ?>
-                <button type="submit" class="admin-logout">Logout →</button>
+                <button type="submit" class="admin-logout">Logout </button>
             </form>
         </div>
     </aside>
@@ -156,7 +156,7 @@ function detailPaymentStatus($status)
                 </div>
 
                 <a href="/views/admin/bookings/index.php" class="booking-detail-link">
-                    ← Kembali ke Booking
+                    Kembali ke Booking
                 </a>
             </div>
 
@@ -334,7 +334,7 @@ function detailPaymentStatus($status)
                             <div class="booking-detail-full">
                                 <a href="/actions/admin/payments/view-proof.php?id=<?= (int) $booking['payment_id'] ?>"
                                     target="_blank" rel="noopener" class="booking-detail-link">
-                                    Lihat Bukti Pembayaran →
+                                    Lihat Bukti Pembayaran
                                 </a>
                             </div>
                         <?php endif; ?>
@@ -362,7 +362,7 @@ function detailPaymentStatus($status)
                             onsubmit="return confirm('Tandai booking ini sebagai selesai?')">
                             <?= csrf_field() ?>
                             <input type="hidden" name="booking_id" value="<?= (int) $booking['id'] ?>">
-                            <button type="submit">Tandai Selesai →</button>
+                            <button type="submit">Tandai Selesai</button>
                         </form>
                     </section>
                 <?php endif; ?>

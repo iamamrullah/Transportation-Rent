@@ -7,7 +7,6 @@ if (!is_post()) {
     exit('Method tidak diizinkan.');
 }
 
-// Validasi ID
 $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
 
 if (!$id || $id < 1) {
@@ -16,7 +15,6 @@ if (!$id || $id < 1) {
 }
 
 try {
-    // Ambil data kendaraan
     $stmt = $pdo->prepare(
         'SELECT id, name, photo
          FROM vehicles
@@ -31,7 +29,6 @@ try {
         redirect('/views/admin/vehicles/index.php');
     }
 
-    // Periksa apakah kendaraan memiliki riwayat booking
     $stmt = $pdo->prepare(
         'SELECT COUNT(*)
          FROM bookings
@@ -50,14 +47,12 @@ try {
         redirect('/views/admin/vehicles/index.php');
     }
 
-    // Hapus data kendaraan
     $stmt = $pdo->prepare(
         'DELETE FROM vehicles WHERE id = :id'
     );
 
     $stmt->execute(['id' => $id]);
 
-    // Hapus foto setelah data berhasil dihapus
     if (
         $vehicle['photo'] &&
         basename($vehicle['photo']) === $vehicle['photo']

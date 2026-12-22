@@ -1,5 +1,10 @@
 
-<!-- HERO SECTION -->
+<?php foreach (['success', 'error'] as $type): ?>
+    <?php if ($message = get_flash($type)): ?>
+        <div class="flash flash-<?= $type ?>" role="alert"><?= e($message) ?></div>
+    <?php endif; ?>
+<?php endforeach; ?>
+
 <section class="hero-section">
 
     <div class="hero-overlay"></div>
@@ -32,10 +37,9 @@
 </section>
 
 
-<!-- SEARCH SECTION -->
 <section class="search-section">
 
-    <form action="" method="GET" class="vehicle-search">
+    <form action="/customer/catalog.php#vehicles" method="GET" class="vehicle-search">
 
         <div class="search-field">
             <label for="searchVehicle">Cari Kendaraan</label>
@@ -79,7 +83,6 @@
 </section>
 
 
-<!-- PREMIUM BRANDS -->
 <section class="brand-strip" aria-label="Pilihan kendaraan">
     <div class="brand-strip-inner">
 
@@ -109,7 +112,6 @@
 
 
 
-<!-- VEHICLE SECTION -->
 <section class="vehicle-section" id="vehicles">
 
     <div class="section-heading">
@@ -144,16 +146,12 @@
                         <?php if (!empty($vehicle['photo'])): ?>
 
                             <img
-                                src="/Transportation-Rent/uploads/<?= rawurlencode($vehicle['photo']) ?>"
+                                src="/uploads/<?= rawurlencode($vehicle['photo']) ?>"
                                 alt="<?= e($vehicle['name']) ?>"
                                 loading="lazy"
                             >
 
                         <?php else: ?>
-
-                            <div class="vehicle-placeholder">
-                                🚘
-                            </div>
 
                         <?php endif; ?>
 
@@ -180,9 +178,9 @@
 
                         <div class="vehicle-info">
 
-                            <span>👥 <?= (int) $vehicle['capacity'] ?> Penumpang</span>
+                            <span> <?= (int) $vehicle['capacity'] ?> Penumpang</span>
 
-                            <span>📍 Siap disewa</span>
+                            <span>Siap disewa</span>
 
                         </div>
 
@@ -199,7 +197,7 @@
                             </div>
 
                             <a
-                                href="/Transportation-Rent/views/customer/booking.php?vehicle_id=<?= (int) $vehicle['id'] ?>"
+                                href="/customer/booking.php?vehicle_id=<?= (int) $vehicle['id'] ?>"
                                 class="vehicle-book-button"
                             >
                                 Pesan
@@ -219,15 +217,13 @@
 
         <div class="empty-vehicles">
 
-            <span>🚘</span>
-
             <h3>Kendaraan tidak ditemukan</h3>
 
             <p>
                 Coba gunakan kata kunci atau kategori lainnya.
             </p>
 
-            <a href="/Transportation-Rent/customer/catalog.php">
+            <a href="/customer/catalog.php">
                 Tampilkan Semua Kendaraan
             </a>
 
@@ -236,14 +232,13 @@
     <?php endif; ?>
 
 
-    <!-- PAGINATION -->
     <?php if ($totalPages > 1): ?>
 
         <div class="pagination">
 
             <?php if ($page > 1): ?>
 
-                <a href="?q=<?= urlencode($q) ?>&category_id=<?= urlencode((string) ($categoryId ?? '')) ?>&page=<?= $page - 1 ?>">
+                <a href="?q=<?= urlencode($q) ?>&category_id=<?= urlencode((string) ($categoryId ?? '')) ?>&page=<?= $page - 1 ?>#vehicles">
                     &laquo;
                 </a>
 
@@ -253,7 +248,7 @@
             <?php for ($i = 1; $i <= $totalPages; $i++): ?>
 
                 <a
-                    href="?q=<?= urlencode($q) ?>&category_id=<?= urlencode((string) ($categoryId ?? '')) ?>&page=<?= $i ?>"
+                    href="?q=<?= urlencode($q) ?>&category_id=<?= urlencode((string) ($categoryId ?? '')) ?>&page=<?= $i ?>#vehicles"
                     class="<?= $i === $page ? 'active' : '' ?>"
                 >
                     <?= $i ?>
@@ -264,7 +259,7 @@
 
             <?php if ($page < $totalPages): ?>
 
-                <a href="?q=<?= urlencode($q) ?>&category_id=<?= urlencode((string) ($categoryId ?? '')) ?>&page=<?= $page + 1 ?>">
+                <a href="?q=<?= urlencode($q) ?>&category_id=<?= urlencode((string) ($categoryId ?? '')) ?>&page=<?= $page + 1 ?>#vehicles">
                     &raquo;
                 </a>
 

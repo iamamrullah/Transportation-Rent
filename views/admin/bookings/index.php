@@ -4,7 +4,6 @@ require_admin();
 
 $admin = $_SESSION['admin'];
 
-// Ambil seluruh data booking beserta kendaraan dan pembayaran.
 $stmt = $pdo->query("
     SELECT
         b.id,
@@ -124,7 +123,7 @@ $error = get_flash('error');
 
             <form action="/actions/admin/logout.php" method="POST">
                 <?= csrf_field() ?>
-                <button type="submit" class="admin-logout">Logout â†’</button>
+                <button type="submit" class="admin-logout">Logout </button>
             </form>
         </div>
     </aside>

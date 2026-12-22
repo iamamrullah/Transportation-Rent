@@ -129,7 +129,7 @@ function detailPaymentBookingStatus($status)
 
             <form action="/actions/admin/logout.php" method="POST">
                 <?= csrf_field() ?>
-                <button type="submit" class="admin-logout">Logout →</button>
+                <button type="submit" class="admin-logout">Logout</button>
             </form>
         </div>
     </aside>
@@ -161,7 +161,7 @@ function detailPaymentBookingStatus($status)
                 </div>
 
                 <a href="/views/admin/payments/index.php" class="payment-detail-link">
-                    ← Kembali
+                    Kembali
                 </a>
             </div>
 
@@ -341,7 +341,7 @@ function detailPaymentBookingStatus($status)
                             <?php if ($payment['proof_path']): ?>
                                 <a href="/actions/admin/payments/view-proof.php?id=<?= (int) $payment['id'] ?>"
                                     target="_blank" rel="noopener" class="payment-detail-link">
-                                    Lihat Bukti Pembayaran →
+                                    Lihat Bukti Pembayaran
                                 </a>
                             <?php else: ?>
                                 <strong>Belum ada bukti pembayaran.</strong>
@@ -380,7 +380,7 @@ function detailPaymentBookingStatus($status)
                                 <input type="hidden" name="payment_id" value="<?= (int) $payment['id'] ?>">
 
                                 <button type="submit" class="payment-accept-button">
-                                    Terima Pembayaran →
+                                    Terima Pembayaran
                                 </button>
                             </form>
 
@@ -398,7 +398,7 @@ function detailPaymentBookingStatus($status)
                                     placeholder="Tuliskan alasan penolakan pembayaran..."></textarea>
 
                                 <button type="submit" class="payment-reject-button">
-                                    Tolak Pembayaran →
+                                    Tolak Pembayaran
                                 </button>
                             </form>
 

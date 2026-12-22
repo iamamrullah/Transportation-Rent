@@ -5,9 +5,9 @@ require_once __DIR__ . '/../includes/init.php';
 
 $vehicleId = filter_input(INPUT_GET, 'vehicle_id', FILTER_VALIDATE_INT);
 
-if (!$vehicleId) {
-    header('Location: catalog.php');
-    exit;
+if (!$vehicleId || $vehicleId < 1) {
+    set_flash('error', 'Kendaraan tidak valid.');
+    redirect('/customer/catalog.php');
 }
 
 $stmt = $pdo->prepare("
@@ -30,12 +30,13 @@ $stmt->execute(['id' => $vehicleId]);
 $vehicle = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$vehicle) {
-    header('Location: catalog.php');
-    exit;
+    set_flash('error', 'Kendaraan tidak tersedia untuk dipesan.');
+    redirect('/customer/catalog.php');
 }
 
 $page_title = 'Booking Kendaraan - Carento';
 
-$content = __DIR__ . '/../views/customer/booking-content.php';
+$error = get_flash('error');
+$content = __DIR__ . '/../views/layouts/customer/booking-content.php';
 
 require __DIR__ . '/../views/layouts/customer.php';

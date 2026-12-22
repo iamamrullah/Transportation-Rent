@@ -1,4 +1,4 @@
-﻿.admin-dashboard-page {
+.admin-dashboard-page {
   margin: 0;
   background: #f4f4f2;
   color: #191919;
@@ -188,7 +188,6 @@
   }
 }
 
-/* ADMIN BRAND */
 .admin-brand {
   display: flex;
   flex-direction: column;

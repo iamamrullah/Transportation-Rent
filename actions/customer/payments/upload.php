@@ -12,7 +12,7 @@ $rawBookingCode = $_POST['booking_code'] ?? '';
 
 if (!is_string($rawBookingCode)) {
     set_flash('error', 'Format kode booking tidak valid.');
-    redirect('/views/customer/catalog.php');
+    redirect('/customer/check-status.php');
 }
 
 $bookingCode = strtoupper(trim($rawBookingCode));
@@ -27,14 +27,14 @@ if (
     $_FILES['proof_file']['error'] !== UPLOAD_ERR_OK
 ) {
     set_flash('error', 'File bukti transfer gagal diunggah.');
-    redirect('/views/customer/payments/create.php?code=' . urlencode($bookingCode));
+    redirect('/customer/payment.php?code=' . urlencode($bookingCode));
 }
 
 $file = $_FILES['proof_file'];
 
 if ($file['size'] <= 0 || $file['size'] > 10 * 1024 * 1024) {
     set_flash('error', 'Ukuran file maksimal 10 MB.');
-    redirect('/views/customer/payments/create.php?code=' . urlencode($bookingCode));
+    redirect('/customer/payment.php?code=' . urlencode($bookingCode));
 }
 
 $finfo = new finfo(FILEINFO_MIME_TYPE);
@@ -47,12 +47,12 @@ $allowedTypes = [
 
 if (!isset($allowedTypes[$mimeType])) {
     set_flash('error', 'Format bukti transfer harus JPG atau PNG.');
-    redirect('/views/customer/payments/create.php?code=' . urlencode($bookingCode));
+    redirect('/customer/payment.php?code=' . urlencode($bookingCode));
 }
 
 if (@getimagesize($file['tmp_name']) === false) {
     set_flash('error', 'File yang diunggah bukan gambar yang valid.');
-    redirect('/views/customer/payments/create.php?code=' . urlencode($bookingCode));
+    redirect('/customer/payment.php?code=' . urlencode($bookingCode));
 }
 
 try {
@@ -110,7 +110,12 @@ try {
     $extension = $allowedTypes[$mimeType];
     $filename = bin2hex(random_bytes(24)) . '.' . $extension;
 
-    $uploadDirectory = 'C:/Coding/laragon/private_uploads/rental-mobil/payments';
+    $uploadDirectory = payment_proof_dir();
+
+    if (!is_dir($uploadDirectory)) {
+        @mkdir($uploadDirectory, 0750, true);
+    }
+
     $destination = $uploadDirectory . '/' . $filename;
 
     if (!is_dir($uploadDirectory) || !is_writable($uploadDirectory)) {
@@ -163,7 +168,7 @@ try {
     $pdo->commit();
 
     set_flash('success', 'Bukti transfer berhasil diunggah. Menunggu verifikasi admin.');
-    redirect('/views/customer/payments/create.php?code=' . urlencode($bookingCode));
+    redirect('/customer/payment.php?code=' . urlencode($bookingCode));
 
 } catch (Throwable $e) {
     if ($pdo->inTransaction()) {
@@ -177,5 +182,5 @@ try {
     error_log($e->getMessage());
 
     set_flash('error', 'Bukti transfer gagal diproses. Silakan coba kembali.');
-    redirect('/views/customer/payments/create.php?code=' . urlencode($bookingCode));
+    redirect('/customer/payment.php?code=' . urlencode($bookingCode));
 }

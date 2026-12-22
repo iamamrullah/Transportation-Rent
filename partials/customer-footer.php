@@ -5,12 +5,11 @@
 
         <div class="footer-grid">
 
-            <!-- Brand -->
             <div class="footer-brand">
 
-                <a href="/Transportation-Rent/index.php"
+                <a href="/index.php"
                    class="footer-logo">
-                    <span>🚘</span>
+                    <span></span>
                     Carento
                 </a>
 
@@ -22,28 +21,25 @@
 
             </div>
 
-            <!-- Navigation -->
             <div class="footer-column">
 
                 <h3>Navigasi</h3>
 
-                <a href="/Transportation-Rent/index.php">Home</a>
-                <a href="/Transportation-Rent/customer/catalog.php">Kendaraan</a>
-                <a href="#about">Tentang Kami</a>
+                <a href="/index.php">Home</a>
+                <a href="/customer/catalog.php#vehicles">Kendaraan</a>
                 <a href="#contact">Kontak</a>
 
             </div>
 
-            <!-- Services -->
             <div class="footer-column">
 
                 <h3>Layanan</h3>
 
-                <a href="/Transportation-Rent/customer/catalog.php">
+                <a href="/customer/catalog.php">
                     Rental Mobil
                 </a>
 
-                <a href="/Transportation-Rent/customer/check-status.php">
+                <a href="/customer/check-status.php">
                     Cek Status Booking
                 </a>
 
@@ -51,7 +47,6 @@
 
             </div>
 
-            <!-- Contact -->
             <div class="footer-column">
 
                 <h3>Hubungi Kami</h3>

@@ -3,8 +3,7 @@
 
 require_once __DIR__ . '/../includes/init.php';
 
-// Filter pencarian
-$q = trim($_GET['q'] ?? '');
+$q = is_string($_GET['q'] ?? '') ? trim($_GET['q'] ?? '') : '';
 $categoryId = filter_input(
     INPUT_GET,
     'category_id',
@@ -13,19 +12,16 @@ $categoryId = filter_input(
 
 $categoryId = $categoryId ?: null;
 
-// Pagination
 $page = max(1, (int) ($_GET['page'] ?? 1));
 $limit = 10;
 $offset = ($page - 1) * $limit;
 
-// Ambil kategori
 $categoryStmt = $pdo->query(
     'SELECT id, name FROM categories ORDER BY name ASC'
 );
 
 $categories = $categoryStmt->fetchAll();
 
-// Filter kendaraan
 $where = ["v.status = 'available'"];
 $params = [];
 
@@ -41,7 +37,6 @@ if ($categoryId !== null) {
 
 $whereSql = implode(' AND ', $where);
 
-// Hitung jumlah kendaraan
 $countSql = "
     SELECT COUNT(*)
     FROM vehicles v
@@ -54,7 +49,6 @@ $countStmt->execute($params);
 $totalVehicles = (int) $countStmt->fetchColumn();
 $totalPages = max(1, (int) ceil($totalVehicles / $limit));
 
-// Ambil kendaraan
 $sql = "
     SELECT
         v.id,
@@ -85,7 +79,6 @@ $stmt->execute();
 
 $vehicles = $stmt->fetchAll();
 
-// Tampilkan melalui customer layout
 $page_title = 'Rental Mobil Terbaik - Carento';
 
 $content = __DIR__ . '/../views/layouts/customer/catalog-content.php';

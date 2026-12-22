@@ -124,7 +124,7 @@ $error = get_flash('error');
 
             <form action="/actions/admin/logout.php" method="POST">
                 <?= csrf_field() ?>
-                <button type="submit" class="admin-logout">Logout →</button>
+                <button type="submit" class="admin-logout">Logout</button>
             </form>
         </div>
     </aside>

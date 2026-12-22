@@ -1,8 +1,4 @@
 
-/* =========================================
-   CARENTO - CUSTOMER FRONTEND
-   Minimalist Luxury / Editorial Corporate
-========================================= */
 
 :root {
     --ink: #182126;
@@ -34,7 +30,6 @@ a {
     transition: color .2s, background .2s;
 }
 
-/* NAVBAR */
 
 .customer-navbar {
     position: sticky;
@@ -115,7 +110,6 @@ a {
     cursor: pointer;
 }
 
-/* HERO */
 
 .hero-section {
     min-height: 490px;
@@ -181,7 +175,6 @@ a {
     color: #f3f5f5;
 }
 
-/* SEARCH FORM */
 
 .search-section {
     max-width: 1160px;
@@ -247,7 +240,6 @@ a {
     background: #8fd59e;
 }
 
-/* PREMIUM BRANDS */
 
 .brand-strip {
     background: #f5f6f6;
@@ -293,7 +285,6 @@ a {
     letter-spacing: 1px;
 }
 
-/* VEHICLE CATALOG */
 
 .vehicle-section {
     max-width: 1280px;
@@ -465,7 +456,6 @@ a {
     color: #1b2b20;
 }
 
-/* EMPTY STATE */
 
 .empty-vehicles {
     text-align: center;
@@ -495,7 +485,6 @@ a {
     text-decoration: none;
 }
 
-/* PAGINATION */
 
 .pagination {
     display: flex;
@@ -521,7 +510,6 @@ a {
     border-color: var(--deep);
 }
 
-/* FOOTER */
 
 .customer-footer {
     background: #172328;
@@ -602,7 +590,6 @@ a {
     font-size: 11px;
 }
 
-/* RESPONSIVE TABLET */
 
 @media (max-width: 900px) {
     .navbar-container {
@@ -631,7 +618,6 @@ a {
     }
 }
 
-/* RESPONSIVE MOBILE */
 
 @media (max-width: 680px) {
     .navbar-container {
@@ -763,9 +749,6 @@ a {
 }
 
 
-/* ==============================
-   CUSTOMER BOOKING PAGE
-============================== */
 
 .booking-page {
     background: #f7f8f7;
@@ -1090,3 +1073,24 @@ a {
     }
 }
 
+.flash { max-width: 1100px; margin: 16px auto; padding: 14px 18px; border-radius: 10px; border: 1px solid; }
+.flash-success { background: #ecfdf3; border-color: #a6e9c1; color: #05603a; }
+.flash-error { background: #fef3f2; border-color: #fecdca; color: #b42318; }
+.booking-agreement { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 20px; font-size: 14px; }
+.booking-agreement input { margin-top: 4px; }
+.status-page { padding: 48px 16px; }
+.status-card { max-width: 680px; margin: 0 auto; padding: 32px; background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; }
+.status-card h1 { margin: 8px 0 16px; }
+.status-card h2 { margin: 24px 0 12px; }
+.status-list { display: grid; grid-template-columns: minmax(130px, 200px) 1fr; gap: 10px 16px; margin: 20px 0; }
+.status-list dt { color: #667085; }
+.status-list dd { margin: 0; overflow-wrap: anywhere; }
+.status-form { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+.status-form input { width: 100%; padding: 12px; border: 1px solid #d0d5dd; border-radius: 10px; font: inherit; }
+.status-note { margin: 20px 0; }
+.vehicle-section { scroll-margin-top: 90px; }
+@media (max-width: 600px) {
+    .status-card { padding: 20px; }
+    .status-list { grid-template-columns: 1fr; gap: 2px; }
+    .status-list dd { margin-bottom: 10px; }
+}
