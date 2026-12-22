@@ -79,6 +79,36 @@
 </section>
 
 
+<!-- PREMIUM BRANDS -->
+<section class="brand-strip" aria-label="Pilihan kendaraan">
+    <div class="brand-strip-inner">
+
+        <div class="brand-strip-heading">
+            <span class="section-label">
+                CURATED FOR YOUR JOURNEY
+            </span>
+
+            <h2>Premium Brands</h2>
+
+            <p>
+                Pilihan kendaraan untuk setiap perjalanan.
+            </p>
+        </div>
+
+        <div class="brand-wordmarks">
+            <span>TOYOTA</span>
+            <span>HONDA</span>
+            <span>SUZUKI</span>
+            <span>MITSUBISHI</span>
+            <span>HYUNDAI</span>
+            <span>BMW</span>
+        </div>
+
+    </div>
+</section>
+
+
+
 <!-- VEHICLE SECTION -->
 <section class="vehicle-section" id="vehicles">
 
